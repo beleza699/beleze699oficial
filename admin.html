@@ -241,6 +241,11 @@ textarea{resize:vertical;min-height:64px}
 
   <div class="list-head">
     <h2>Catálogo <span id="total-count"></span></h2>
+    <select id="cat-filter" style="border:1.5px solid var(--border);border-radius:99px;padding:9px 16px;font-family:inherit;font-size:0.85rem;background:var(--white);color:var(--text)">
+      <option value="todos">Todas as abas</option>
+      <option value="">Cosméticos</option>
+      <option value="acessorios">Acessórios</option>
+    </select>
     <input type="text" id="search" placeholder="Buscar por nome…">
   </div>
 
@@ -277,7 +282,7 @@ let uploadedImageData = null; // base64 (data URI) da foto enviada no form atual
    Cópia do produtos.json direto no código, igual ao index.html. Garante
    que o Painel Admin sempre tenha algo pra mostrar mesmo se o
    produtos.json não estiver acessível no servidor. */
-const PRODUTOS_PADRAO = [{"id":1,"name":"Blush Líquido","price":"R$7,99","image":"BlushLiquido.jpg","description":""},{"id":2,"name":"Modelador de Cachos","price":"R$9,99","image":"Modelador.jpg","description":""},{"id":3,"name":"Esfoliante Labial","price":"R$7,99","image":"EsfolianteLabial.jpg","description":""},{"id":4,"name":"Sombra Líquida","price":"R$7,99","image":"SombraLiquida.jpg","description":""},{"id":5,"name":"Gloss Sarah's Beauty","price":"R$7,99","image":"GlossSara.png","description":""},{"id":6,"name":"Kit 3 Pentes","price":"R$7,99","image":"KitPente.jpg","description":""},{"id":7,"name":"Touca de Cetim","price":"R$7,99","image":"Touca.jpg","description":""},{"id":8,"name":"Gloss de Mel","price":"R$7,99","image":"GlossMel.jpg","description":""},{"id":9,"name":"Gloss Super Pink","price":"R$7,99","image":"GlossSuperPink.png","description":""},{"id":10,"name":"Pó Compacto","price":"R$7,99","image":"pocompacto.png","description":""},{"id":11,"name":"Lip Bunny Triple ✨ Lançamento","price":"R$45,00","image":"LipBunny.png","description":""},{"id":12,"name":"Blush Cremoso","price":"R$7,99","image":"brushcr.png","description":""},{"id":13,"name":"Kit Navalha","price":"R$7,99","image":"Navalha.jpg","description":""},{"id":14,"name":"Presilhas de Flor","price":"R$7,99","image":"PresilhasFlor.jpg","description":""},{"id":15,"name":"Sabonete Líquido Facial","price":"R$7,99","image":"Saboneteliquido.jpg","description":""},{"id":16,"name":"Curvex","price":"R$6,99","image":"Curvex.jpg","description":""},{"id":17,"name":"Delineador Ruby Rose","price":"R$7,99","image":"Delineador.jpg","description":""},{"id":18,"name":"Rímel Colossal","price":"R$7,99","image":"Rimel.jpg","description":""},{"id":19,"name":"Pó Solto Efeito Blindagem","price":"R$7,99","image":"PoFacial.jpg","description":""},{"id":20,"name":"Pó Tapioca","price":"R$7,99","image":"PoTapioca.jpg","description":""},{"id":21,"name":"Rímel Incolor","price":"R$7,99","image":"RimelIncolor.jpg","description":""},{"id":22,"name":"Tiara Esportiva","price":"R$6,99","image":"Tiara.jpg","description":""},{"id":23,"name":"Kit  3 Presilhas Estrela","price":"R$6,99","image":"KitEstrelas.jpg","description":""},{"id":24,"name":"Body Splash","price":"R$8,99","image":"BodySplash.jpg","description":""},{"id":25,"name":"Faixa de Cabelo Sortida","price":"R$6,99","image":"FaixaColorida.png","description":""},{"id":26,"name":"Pó Banana","price":"R$7,99","image":"PoBanana.jpg","description":""},{"id":27,"name":"Adstringente / Tônico / Água Micelar","price":"R$7,99","image":"Ads.jpg","description":""},{"id":28,"name":"Xuxinha Metalizada","price":"R$6,99","image":"XuxaMetal.png","description":""},{"id":29,"name":"Kit Liguinha","price":"R$7,99","image":"KitLiguinha.jpg","description":""},{"id":30,"name":"Lip Honey","price":"R$25,00","image":"LipHoney.png","description":""},{"id":31,"name":"Espelho","price":"R$15,00","image":"Espelho.jpg","description":""},{"id":32,"name":"Kit Pincel","price":"R$25,00","image":"pincel.jpg","description":""},{"id":33,"name":"Pó Compacto Ruby Rose","price":"R$7,99","image":"PoRuby.png","description":""},{"id":34,"name":"Base Matte","price":"R$7,99","image":"base2.jpg","description":""},{"id":35,"name":"Corretivo","price":"R$7,99","image":"Corretivo.jpg","description":""},{"id":36,"name":"Base Adversa","price":"R$7,99","image":"Base.jpg","description":""},{"id":37,"name":"Delineador de Silicone","price":"R$6,99","image":"DelineadorSilicone.jpg","description":""},{"id":38,"name":"Lenço Umedecido","price":"R$7,99","image":"Lenço.jpg","description":""},{"id":39,"name":"Lápis de Olho Marrom/Preto","price":"R$6,99","image":"LapisOlho.jpg","description":""},{"id":40,"name":"Iluminador Líquido","price":"R$7,99","image":"Iluminador.jpg","description":""},{"id":41,"name":"Cola de Cílios","price":"R$6,99","image":"ColaCilios.jpg","description":""},{"id":42,"name":"Cílios Postiços Sabrina Sato","price":"R$7,99","image":"Cilios.jpg","description":""},{"id":43,"name":"Kit Esponjas","price":"R$6,99","image":"KitEsponja.jpg","description":""},{"id":44,"name":"Lápis de Boca","price":"R$6,99","image":"LapisBoca.png","description":""},{"id":45,"name":"Pó facial de Rosa Mosqueta","price":"R$7,99","image":"PoRosa.jpg","description":""},{"id":46,"name":"Bolsa Baguete","price":"R$34,99","image":"Bolsa.png","description":""},{"id":47,"name":"Esfoliante de Corpo","price":"R$8,99","image":"EsfolianteCorpo.png","description":""},{"id":48,"name":"Xuxa de Cetim","price":"R$6,99","image":"XuxaCetim.jpg","description":""}];
+const PRODUTOS_PADRAO = [{"id":1,"name":"Blush Líquido","price":"R$7,99","image":"BlushLiquido.jpg","description":""},{"id":2,"name":"Modelador de Cachos","price":"R$9,99","image":"Modelador.jpg","description":""},{"id":3,"name":"Esfoliante Labial","price":"R$7,99","image":"EsfolianteLabial.jpg","description":""},{"id":4,"name":"Sombra Líquida","price":"R$7,99","image":"SombraLiquida.jpg","description":""},{"id":5,"name":"Gloss Sarah's Beauty","price":"R$7,99","image":"GlossSara.png","description":""},{"id":6,"name":"Kit 3 Pentes","price":"R$7,99","image":"KitPente.jpg","description":""},{"id":7,"name":"Touca de Cetim","price":"R$7,99","image":"Touca.jpg","description":""},{"id":8,"name":"Gloss de Mel","price":"R$7,99","image":"GlossMel.jpg","description":""},{"id":9,"name":"Gloss Super Pink","price":"R$7,99","image":"GlossSuperPink.png","description":""},{"id":10,"name":"Pó Compacto","price":"R$7,99","image":"pocompacto.png","description":""},{"id":12,"name":"Blush Cremoso","price":"R$7,99","image":"brushcr.png","description":""},{"id":13,"name":"Kit Navalha","price":"R$7,99","image":"Navalha.jpg","description":""},{"id":14,"name":"Presilhas de Flor","price":"R$7,99","image":"PresilhasFlor.jpg","description":""},{"id":15,"name":"Sabonete Líquido Facial","price":"R$7,99","image":"Saboneteliquido.jpg","description":""},{"id":16,"name":"Curvex","price":"R$6,99","image":"Curvex.jpg","description":""},{"id":17,"name":"Delineador Ruby Rose","price":"R$7,99","image":"Delineador.jpg","description":""},{"id":18,"name":"Rímel Colossal","price":"R$7,99","image":"Rimel.jpg","description":""},{"id":19,"name":"Pó Solto Efeito Blindagem","price":"R$7,99","image":"PoFacial.jpg","description":""},{"id":20,"name":"Pó Tapioca","price":"R$7,99","image":"PoTapioca.jpg","description":""},{"id":21,"name":"Rímel Incolor","price":"R$7,99","image":"RimelIncolor.jpg","description":""},{"id":22,"name":"Tiara Esportiva","price":"R$6,99","image":"Tiara.jpg","description":""},{"id":23,"name":"Kit  3 Presilhas Estrela","price":"R$6,99","image":"KitEstrelas.jpg","description":""},{"id":24,"name":"Body Splash","price":"R$8,99","image":"BodySplash.jpg","description":""},{"id":25,"name":"Faixa de Cabelo Sortida","price":"R$6,99","image":"FaixaColorida.png","description":""},{"id":26,"name":"Pó Banana","price":"R$7,99","image":"PoBanana.jpg","description":""},{"id":27,"name":"Adstringente / Tônico / Água Micelar","price":"R$7,99","image":"Ads.jpg","description":""},{"id":28,"name":"Xuxinha Metalizada","price":"R$6,99","image":"XuxaMetal.png","description":""},{"id":29,"name":"Kit Liguinha","price":"R$7,99","image":"KitLiguinha.jpg","description":""},{"id":30,"name":"Lip Honey","price":"R$25,00","image":"LipHoney.png","description":""},{"id":31,"name":"Espelho","price":"R$15,00","image":"Espelho.jpg","description":""},{"id":32,"name":"Kit Pincel","price":"R$25,00","image":"pincel.jpg","description":""},{"id":33,"name":"Pó Compacto Ruby Rose","price":"R$7,99","image":"PoRuby.png","description":""},{"id":34,"name":"Base Matte","price":"R$7,99","image":"base2.jpg","description":""},{"id":35,"name":"Corretivo","price":"R$7,99","image":"Corretivo.jpg","description":""},{"id":36,"name":"Base Adversa","price":"R$7,99","image":"Base.jpg","description":""},{"id":37,"name":"Delineador de Silicone","price":"R$6,99","image":"DelineadorSilicone.jpg","description":""},{"id":38,"name":"Lenço Umedecido","price":"R$7,99","image":"Lenço.jpg","description":""},{"id":39,"name":"Lápis de Olho Marrom/Preto","price":"R$6,99","image":"LapisOlho.jpg","description":""},{"id":40,"name":"Iluminador Líquido","price":"R$7,99","image":"Iluminador.jpg","description":""},{"id":41,"name":"Cola de Cílios","price":"R$6,99","image":"ColaCilios.jpg","description":""},{"id":42,"name":"Cílios Postiços Sabrina Sato","price":"R$7,99","image":"Cilios.jpg","description":""},{"id":43,"name":"Kit Esponjas","price":"R$6,99","image":"KitEsponja.jpg","description":""},{"id":44,"name":"Lápis de Boca","price":"R$6,99","image":"LapisBoca.png","description":""},{"id":45,"name":"Pó facial de Rosa Mosqueta","price":"R$7,99","image":"PoRosa.jpg","description":""},{"id":46,"name":"Bolsa Baguete","price":"R$34,99","image":"Bolsa.png","description":""},{"id":47,"name":"Esfoliante de Corpo","price":"R$8,99","image":"EsfolianteCorpo.png","description":""},{"id":48,"name":"Xuxa de Cetim","price":"R$6,99","image":"XuxaCetim.jpg","description":""}];
 
 /* ---------- CARREGAR DADOS ---------- */
 function loadProdutos() {
@@ -341,7 +346,11 @@ async function fetchLatestFromGitHub() {
 }
 
 let publishQueued = false;
-function persist() {
+/* Mudanças ainda não publicadas. Cada uma é aplicada em cima da versão que
+   está no site NA HORA de publicar, para uma pessoa não apagar o que a outra fez. */
+let pendentes = [];
+function persist(op) {
+  pendentes.push(op);
   // Cópia local é só um "extra": se o navegador estiver sem espaço
   // (fotos grandes), NÃO pode impedir a publicação no site.
   try {
@@ -351,6 +360,26 @@ function persist() {
   }
   updateSyncBadge();
   publishToGitHub();
+}
+
+function aplicarMudancas(base, ops) {
+  let lista = base.map(p => ({ ...p }));
+  for (const op of ops) {
+    if (op.tipo === 'substituir') { lista = op.lista.map(p => ({ ...p })); continue; }
+    if (op.tipo === 'remover') { lista = lista.filter(p => p.id !== op.produto.id); continue; }
+    if (op.tipo === 'adicionar') {
+      // se a outra pessoa já usou esse número, pega o próximo livre
+      if (lista.some(p => p.id === op.produto.id)) {
+        op.produto.id = lista.reduce((m, p) => Math.max(m, p.id || 0), 0) + 1;
+      }
+      lista.push({ ...op.produto });
+      continue;
+    }
+    const alvo = lista.find(p => p.id === op.produto.id);
+    if (alvo) Object.assign(alvo, op.mudou); // só os campos que foram alterados
+    else lista.push({ ...op.produto });
+  }
+  return lista;
 }
 
 function hasGhToken() { return !!localStorage.getItem(GH_TOKEN_KEY); }
@@ -435,56 +464,42 @@ async function publishToGitHub() {
   if (publishing) { publishQueued = true; return; }
   publishing = true;
   updateSyncBadge('publishing');
+  const ops = pendentes.splice(0);
   try {
     const branch = await detectBranch();
     const contentsUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`;
+    let lista, put;
 
-    // Fotos novas (base64) são enviadas como arquivos em /imagens e o
-    // produtos.json guarda só o caminho. Isso deixa o JSON pequeno e rápido.
-    for (const prod of produtos) {
-      if (!(prod.image || '').startsWith('data:image')) continue;
-      const base64 = prod.image.split(',')[1];
-      const path = `imagens/produto-${prod.id}-${Date.now()}.jpg`;
-      const up = await ghFetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`, {
-        method: 'PUT',
-        body: JSON.stringify({ message: 'Foto do produto ' + prod.id, content: base64, branch })
-      });
-      if (!up.ok) {
-        const e = await up.json().catch(() => ({}));
-        throw new Error('Falha ao enviar a foto de "' + prod.name + '": ' + (e.message || up.status));
-      }
-      prod.image = path;
-    }
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos)); } catch (e) {}
-    renderCatalog();
-
-    const content = utf8ToBase64(JSON.stringify(produtos, null, 2));
-
-    // Busca o "sha" atual do arquivo. O GitHub exige esse código pra confirmar
-    // que estamos atualizando a versão mais recente, e não sobrescrevendo
-    // por cima do que outro aparelho acabou de enviar.
-    async function getSha() {
+    // Até 3 tentativas: 409/422 = a outra pessoa publicou no meio do caminho.
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      // O "sha" é lido ANTES do conteúdo: se algo mudar entre os dois, o
+      // GitHub recusa a gravação e tentamos de novo.
       const cur = await ghFetch(`${contentsUrl}?ref=${branch}&t=${Date.now()}`);
-      if (cur.ok) {
-        const curData = await cur.json();
-        return curData.sha;
+      if (!cur.ok) throw new Error('Não consegui checar o arquivo atual (status ' + cur.status + ')');
+      const sha = (await cur.json()).sha;
+      lista = aplicarMudancas(await fetchLatestFromGitHub(), ops);
+
+      // Fotos novas (base64) são enviadas como arquivos em /imagens e o
+      // produtos.json guarda só o caminho.
+      for (const prod of lista) {
+        if (!(prod.image || '').startsWith('data:image')) continue;
+        const path = `imagens/produto-${prod.id}-${Date.now()}.jpg`;
+        const up = await ghFetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`, {
+          method: 'PUT',
+          body: JSON.stringify({ message: 'Foto do produto ' + prod.id, content: prod.image.split(',')[1], branch })
+        });
+        if (!up.ok) {
+          const e = await up.json().catch(() => ({}));
+          throw new Error('Falha ao enviar a foto de "' + prod.name + '": ' + (e.message || up.status));
+        }
+        prod.image = path;
       }
-      if (cur.status === 404) return undefined; // arquivo ainda não existe
-      throw new Error('Não consegui checar o arquivo atual (status ' + cur.status + ')');
-    }
 
-    async function tentarGravar(sha) {
-      const body = { message: 'Atualiza catálogo via Painel Admin', content, branch };
-      if (sha) body.sha = sha;
-      return ghFetch(contentsUrl, { method: 'PUT', body: JSON.stringify(body) });
-    }
-
-    let put = await tentarGravar(await getSha());
-
-    // 409/422 = outro aparelho publicou no meio do caminho. Pega o sha novo e
-    // tenta mais uma vez, em vez de simplesmente falhar.
-    if (put.status === 409 || put.status === 422) {
-      put = await tentarGravar(await getSha());
+      put = await ghFetch(contentsUrl, {
+        method: 'PUT',
+        body: JSON.stringify({ message: 'Atualiza catálogo via Painel Admin', content: utf8ToBase64(JSON.stringify(lista, null, 2)), branch, sha })
+      });
+      if (put.status !== 409 && put.status !== 422) break;
     }
 
     if (!put.ok) {
@@ -495,17 +510,22 @@ async function publishToGitHub() {
       throw new Error(errData.message || ('status ' + put.status));
     }
 
+    produtos = aplicarMudancas(lista, pendentes);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos)); } catch (e) {}
+    renderCatalog();
+
     lastPublishError = '';
     updateSyncBadge('published');
     showToast('✅ Catálogo publicado no site!');
   } catch (err) {
+    pendentes.unshift(...ops); // guarda para tentar de novo
     console.error('Falha ao publicar no GitHub:', err);
     lastPublishError = err.message || String(err);
     updateSyncBadge('error');
     showToast('⚠️ Falha ao publicar: ' + lastPublishError);
   } finally {
     publishing = false;
-    if (publishQueued) { publishQueued = false; publishToGitHub(); }
+    if (publishQueued) { publishQueued = false; if (pendentes.length) publishToGitHub(); }
   }
 }
 
@@ -562,7 +582,9 @@ function renderCatalog() {
   const catalog = document.getElementById('catalog');
   const search = document.getElementById('search').value.trim().toLowerCase();
 
-  const filtered = produtos.filter(p => !search || (p.name || '').toLowerCase().includes(search));
+  const aba = document.getElementById('cat-filter').value;
+  const filtered = produtos.filter(p => (aba === 'todos' || (p.categoria || '') === aba) &&
+    (!search || (p.name || '').toLowerCase().includes(search)));
 
   document.getElementById('total-count').textContent =
     produtos.length ? `(${filtered.length} de ${produtos.length})` : '';
@@ -709,6 +731,10 @@ document.getElementById('btn-publish-now').addEventListener('click', () => {
     ghConfigBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
+  if (!pendentes.length) {
+    if (!confirm('Isso troca TODO o catálogo do site pela lista deste aparelho. Continuar?')) return;
+    pendentes.push({ tipo: 'substituir', lista: produtos });
+  }
   publishToGitHub();
 });
 
@@ -758,7 +784,9 @@ document.getElementById('product-form').addEventListener('submit', e => {
   e.preventDefault();
 
   const name  = document.getElementById('f-name').value.trim();
-  const price = document.getElementById('f-price').value.trim();
+  let price = document.getElementById('f-price').value.trim();
+  const num = price.replace(/^R\$\s*/i, '').replace('.', ',');
+  if (/^\d+(,\d{1,2})?$/.test(num)) price = 'R$' + Number(num.replace(',', '.')).toFixed(2).replace('.', ',');
   const desc  = document.getElementById('f-desc').value.trim();
   const imageField = document.getElementById('f-image').value.trim();
   const image = uploadedImageData || imageField;
@@ -774,16 +802,25 @@ document.getElementById('product-form').addEventListener('submit', e => {
     return;
   }
 
+  let op;
   if (editingId !== null) {
     const p = produtos.find(p => p.id === editingId);
-    if (p) Object.assign(p, { name, price, image, description: desc, categoria });
+    if (p) {
+      const novo = { name, price, image, description: desc, categoria };
+      const mudou = {};
+      for (const k in novo) if ((p[k] || '') !== novo[k]) mudou[k] = novo[k];
+      Object.assign(p, mudou);
+      op = { tipo: 'editar', produto: p, mudou };
+    }
     showToast('Produto atualizado!');
   } else {
-    produtos.push({ id: nextId(), name, price, image, description: desc, categoria });
+    const p = { id: nextId(), name, price, image, description: desc, categoria };
+    produtos.push(p);
+    op = { tipo: 'adicionar', produto: p };
     showToast('Produto adicionado!');
   }
 
-  persist();
+  if (op) persist(op);
   renderCatalog();
   resetForm();
 });
@@ -840,8 +877,8 @@ function deleteProduto(id) {
   const p = produtos.find(p => p.id === id);
   if (!p) return;
   if (!confirm(`Remover "${p.name}" do catálogo?`)) return;
-  produtos = produtos.filter(p => p.id !== id);
-  persist();
+  produtos = produtos.filter(x => x.id !== id);
+  persist({ tipo: 'remover', produto: p });
   if (editingId === id) resetForm();
   renderCatalog();
   showToast('Produto removido.');
@@ -849,6 +886,7 @@ function deleteProduto(id) {
 
 /* ---------- BUSCA ---------- */
 document.getElementById('search').addEventListener('input', renderCatalog);
+document.getElementById('cat-filter').addEventListener('change', renderCatalog);
 
 /* ---------- EXPORTAR / IMPORTAR ---------- */
 document.getElementById('btn-download').addEventListener('click', () => {
@@ -880,7 +918,7 @@ document.getElementById('import-file').addEventListener('change', e => {
       const data = JSON.parse(evt.target.result);
       if (!Array.isArray(data)) throw new Error('formato inválido');
       produtos = data;
-      persist();
+      persist({ tipo: 'substituir', lista: data });
       renderCatalog();
       showToast('Catálogo importado com sucesso!');
     } catch (err) {
