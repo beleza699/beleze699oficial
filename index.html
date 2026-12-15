@@ -720,9 +720,31 @@ padding:52px 24px 32px:
 
 /* ABA ACESSÓRIOS */
 .acc-banner{display:none;background:#cb1069;margin-bottom:32px}
-.acc-banner svg{display:block;width:100%;max-width:860px;margin:0 auto}
+.acc-banner svg{display:block;width:100%;max-width:640px;margin:0 auto}
 body.tab-acessorios .acc-banner{display:block}
 body.tab-acessorios :is(.hero,#carousel,.cat-pills,.divider,#cestas){display:none}
+
+/* CORES DA ABA ACESSÓRIOS: visual clean, amarelo só na capa */
+body.tab-acessorios{--mg:#cb1069;--mg2:#a90b56;--rs:#ffa9ce;background:#fff8fb}
+.tab-acessorios .announce{background:var(--mg);animation:none}
+.tab-acessorios header{box-shadow:none;border-bottom:1px solid #ffe0ee}
+.tab-acessorios .logo,.tab-acessorios .logo span{color:var(--mg)}
+.tab-acessorios :is(.nav-desktop a,.nav-mobile a){color:var(--mg2)}
+.tab-acessorios :is(.nav-desktop a.active,.nav-desktop a:hover,.nav-mobile a:hover){background:#ffe3f0;color:var(--mg)}
+.tab-acessorios .hamburger span{background:var(--mg)}
+.tab-acessorios :is(.btn-cart-hdr,.cart-fab){background:var(--mg)}
+.tab-acessorios .hdr-badge{color:var(--mg)}
+.tab-acessorios .fab-badge{background:var(--rs);color:var(--mg2)}
+.tab-acessorios .search-wrap input{border:1px solid var(--rs)}
+.tab-acessorios .search-wrap input:focus{border-color:var(--mg)}
+.tab-acessorios .card{border:1px solid #ffe0ee}
+.tab-acessorios .card:hover{border-color:var(--rs);box-shadow:0 10px 28px rgba(203,16,105,.12)}
+.tab-acessorios .card-body h3{color:#4a1030}
+.tab-acessorios .price{color:var(--mg);font-size:.95rem}
+.tab-acessorios .btn-add-cart:not(.added){background:#fff;color:var(--mg);border:1.5px solid var(--mg)}
+.tab-acessorios .btn-add-cart:not(.added):hover{background:var(--mg);color:#fff;opacity:1}
+.tab-acessorios footer{background:var(--mg)}
+.tab-acessorios .toast{background:var(--mg)}
 </style>
 </head>
 <body>
