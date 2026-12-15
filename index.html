@@ -717,6 +717,12 @@ padding:52px 24px 32px:
 @media(max-width:480px){
   .car-slide{flex:0 0 calc(80% - 6px)}
 }
+
+/* ABA ACESSÓRIOS */
+.acc-banner{display:none;background:#ca0f68;margin-bottom:28px}
+.acc-banner img{max-width:720px;margin:0 auto}
+body.tab-acessorios .acc-banner{display:block}
+body.tab-acessorios :is(.hero,#carousel,.cat-pills,.divider,#cestas){display:none}
 </style>
 </head>
 <body>
@@ -734,6 +740,7 @@ padding:52px 24px 32px:
       <a href="#carousel" class="active">Destaque</a>
       <a href="#produtos">Produtos</a>
       <a href="#cestas">Cestas</a>
+      <a href="#acessorios">Acessórios</a>
       <a href="https://wa.me/558496801092" target="_blank">Contato</a>
     </nav>
 
@@ -756,6 +763,7 @@ padding:52px 24px 32px:
   <a href="#carousel" onclick="closeMenu()">✨ Destaques</a>
   <a href="#produtos" onclick="closeMenu()">🛍️ Produtos</a>
   <a href="#cestas"  onclick="closeMenu()">🎁 Cestas</a>
+  <a href="#acessorios" onclick="closeMenu()">💍 Acessórios</a>
   <div class="nav-mobile-divider"></div>
   <a href="https://wa.me/558496801092" target="_blank" onclick="closeMenu()">💬 Falar no WhatsApp</a>
 </nav>
@@ -770,6 +778,8 @@ padding:52px 24px 32px:
     Ver todos os produtos
   </a>
 </div>
+
+<div class="acc-banner"><img src="acessorios-capa.jpg" alt="Beleza Acessórios: acessórios que completam o seu estilo"></div>
 
 <!-- ════ CAROUSEL ════ -->
 <div class="carousel-section" id="carousel">
@@ -1049,6 +1059,7 @@ async function loadProducts() {
     produtos.forEach(p => {
       const card = document.createElement('div');
       card.className = 'card';
+      card.dataset.cat = p.categoria || 'cosmeticos';
       card.dataset.name = p.name;
       card.dataset.price = p.price;
       card.innerHTML =
@@ -1071,7 +1082,7 @@ async function loadProducts() {
     noResults.style.display = 'none';
     grid.parentElement.appendChild(noResults);
 
-    document.getElementById('res-count').textContent = produtos.length + ' produto' + (produtos.length !== 1 ? 's' : '');
+    applyFilters();
   } catch (err) {
     grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;">Não foi possível carregar os produtos agora. Tente recarregar a página. 🌸</p>';
     console.error(err);
@@ -1174,7 +1185,7 @@ window.addToCartFromCard = function(btn) {
 
 /* ── CORE ADD ── */
 function addToCart(name, price, img) {
-  const priceNum = parseFloat(price.replace('R$','').replace(',','.'));
+  const priceNum = parseFloat(price.replace('R$','').replace(',','.')) || 0; // 0 = preço a consultar
   const ex = cart.find(i => i.name === name);
   if (ex) ex.qty++;
   else cart.push({ name, price, priceNum, img, qty: 1 });
@@ -1189,7 +1200,7 @@ function renderCart() {
   document.getElementById('hdr-badge').textContent      = count;
   document.getElementById('fab-badge').textContent      = count;
   document.getElementById('cart-count-label').textContent = count + (count===1?' item':' itens');
-  document.getElementById('cart-total').textContent     = 'R$'+total.toFixed(2).replace('.',',');
+  document.getElementById('cart-total').textContent     = 'R$'+total.toFixed(2).replace('.',',') + (cart.some(i => !i.priceNum) ? ' + a consultar' : '');
 
   const body    = document.getElementById('cart-body');
   const emptyEl = document.getElementById('cart-empty');
@@ -1252,11 +1263,11 @@ function sendCart() {
   cart.forEach((item,i) => {
     const sub = (item.priceNum*item.qty).toFixed(2).replace('.',',');
     msg += (i+1)+'. *'+item.name+'*\n';
-    msg += '   '+item.qty+'x '+item.price+' = R$'+sub+'\n';
+    msg += item.priceNum ? '   '+item.qty+'x '+item.price+' = R$'+sub+'\n' : '   '+item.qty+'x (preço a consultar)\n';
   });
   msg += '\n━━━━━━━━━━━━━━━━━━━━━━\n';
   msg += '🛒 *'+totalItems+' '+(totalItems===1?'item':'itens')+' selecionado'+(totalItems===1?'':'s')+'*\n';
-  msg += '💰 *Total estimado: R$'+total.toFixed(2).replace('.',',')+'*\n';
+  msg += '💰 *Total estimado: R$'+total.toFixed(2).replace('.',',')+(cart.some(i => !i.priceNum) ? ' + itens a consultar' : '')+'*\n';
   msg += '━━━━━━━━━━━━━━━━━━━━━━\n\n';
   if (obs) msg += '📝 *Observação:* '+obs+'\n\n';
   msg += 'Olá! Acabei de montar minha cestinha no site e gostaria de confirmar meu pedido. 🌸\n';
@@ -1288,7 +1299,9 @@ function applyFilters() {
   cards.forEach(card => {
     const name = (card.dataset.name||'').toLowerCase();
     const matchQ = !q || name.includes(q);
-    const matchC = !activeCat || (CAT_MAP[activeCat]||[]).some(k => name.includes(k));
+    const acc = document.body.classList.contains('tab-acessorios');
+    const matchC = (card.dataset.cat === 'acessorios') === acc &&
+      (acc || !activeCat || (CAT_MAP[activeCat]||[]).some(k => name.includes(k)));
     const show = matchQ && matchC;
     card.style.display = show ? '' : 'none';
     if (show) vis++;
@@ -1306,8 +1319,21 @@ function showToast(msg) {
   t._to = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
+/* ── ABAS ── */
+function showTab() {
+  const id = location.hash.slice(1);
+  document.body.classList.toggle('tab-acessorios', id === 'acessorios');
+  document.querySelectorAll('.nav-desktop a').forEach(a =>
+    a.classList.toggle('active', a.getAttribute('href') === (id === 'acessorios' ? '#acessorios' : '#' + (id || 'carousel'))));
+  applyFilters();
+  if (id === 'acessorios') window.scrollTo(0, 0);
+  else if (id && document.getElementById(id)) document.getElementById(id).scrollIntoView();
+  window.dispatchEvent(new Event('resize')); // recalcula o carrossel
+}
+window.addEventListener('hashchange', showTab);
+
 renderCart();
-loadProducts();
+loadProducts().then(() => { if (location.hash) showTab(); });
 </script>
 </body>
 </html>

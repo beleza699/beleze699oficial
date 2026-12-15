@@ -202,6 +202,12 @@ textarea{resize:vertical;min-height:64px}
       <label for="f-name">Nome do produto</label>
       <input type="text" id="f-name" placeholder="ex: Gloss Cereja" required>
 
+      <label for="f-cat">Aba do site</label>
+      <select id="f-cat" style="width:100%;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:0.9rem;background:var(--pk1);color:var(--text)">
+        <option value="">Cosméticos</option>
+        <option value="acessorios">Acessórios</option>
+      </select>
+
       <label for="f-price">Preço</label>
       <div class="price-wrap">
         <input type="text" id="f-price" placeholder="R$7,99" required>
@@ -757,6 +763,7 @@ document.getElementById('product-form').addEventListener('submit', e => {
   const imageField = document.getElementById('f-image').value.trim();
   const image = uploadedImageData || imageField;
   const msg = document.getElementById('form-msg');
+  const categoria = document.getElementById('f-cat').value;
 
   msg.className = 'msg';
   msg.textContent = '';
@@ -769,10 +776,10 @@ document.getElementById('product-form').addEventListener('submit', e => {
 
   if (editingId !== null) {
     const p = produtos.find(p => p.id === editingId);
-    if (p) Object.assign(p, { name, price, image, description: desc });
+    if (p) Object.assign(p, { name, price, image, description: desc, categoria });
     showToast('Produto atualizado!');
   } else {
-    produtos.push({ id: nextId(), name, price, image, description: desc });
+    produtos.push({ id: nextId(), name, price, image, description: desc, categoria });
     showToast('Produto adicionado!');
   }
 
@@ -790,6 +797,7 @@ function startEdit(id) {
   document.getElementById('f-id').value = p.id;
   document.getElementById('f-name').value = p.name || '';
   document.getElementById('f-price').value = p.price || '';
+  document.getElementById('f-cat').value = p.categoria || '';
   document.getElementById('f-desc').value = p.description || '';
 
   if ((p.image || '').startsWith('data:')) {
