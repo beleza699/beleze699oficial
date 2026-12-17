@@ -446,5 +446,13 @@
     "image": "imagens/produto-95-1797528101051.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 96,
+    "name": "mac",
+    "price": "R$28,96",
+    "image": "imagens/produto-96-1797528653272.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
